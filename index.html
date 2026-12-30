@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Побег от Сёмы 3D — Helium Studios</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ══════ ПОЛНАЯ ТЕМНОТА / СТАРТ ══════ -->
+<div id="black-start" class="screen-layer">
+  <div id="click-hint">👆 нажми куда-нибудь… звук включится</div>
+</div>
+
+<!-- ══════ ЗАСТАВКА HELIUM STUDIOS ══════ -->
+<div id="intro" class="screen-layer hidden">
+  <div id="helium-wrap">
+    <div id="helium-text"></div>
+    <div id="helium-sub">( да, это ты сделал, Гелий )</div>
+  </div>
+</div>
+
+<!-- ══════ МЕНЮ ══════ -->
+<div id="menu" class="screen-layer hidden">
+  <div id="menu-vignette"></div>
+  <div id="menu-ui">
+    <div id="game-logo">
+      <div class="logo-run">ПОБЕГ ОТ</div>
+      <div class="logo-sema">СЁМЫ<span class="logo-3d">3D</span></div>
+      <div class="logo-tag">он уже выбил дверь. беги.</div>
+    </div>
+    <div id="menu-buttons">
+      <button id="btn-play" class="menu-btn main-btn">▶ Начать игру</button>
+      <button id="btn-settings" class="menu-btn">⚙ Крутые настрооооойки</button>
+      <button id="btn-howto" class="menu-btn">❓ Как играть (настройки управления)</button>
+    </div>
+    <div id="menu-foot">HELIUM STUDIOS • одна попытка • хардкор • наушники рекомендуются 🎧</div>
+  </div>
+  <div id="menu-photos"></div>
+</div>
+
+<!-- ══════ КРУТЫЕ НАСТРООО◯ЙКИ ══════ -->
+<div id="settings-panel" class="modal hidden">
+  <div class="modal-box">
+    <h2>⚙ КРУТЫЕ НАСТРООО◯ЙКИ ⚙</h2>
+    <p class="modal-sub">здесь настройки, ещё настройки, и чуть-чуть настроек сверху для красоты</p>
+    <div class="setting-row"><label>🎵 Настройка громкости музыки <span>(настройка крутая)</span></label>
+      <input type="range" id="set-music" min="0" max="100" value="80"><b id="set-music-v">80%</b></div>
+    <div class="setting-row"><label>🔊 Настройка звуков и шагов <span>(настройка громкости)</span></label>
+      <input type="range" id="set-sfx" min="0" max="100" value="90"><b id="set-sfx-v">90%</b></div>
+    <div class="setting-row"><label>❤️ Настройка громкости сердцебиения <span>(настройка пульса)</span></label>
+      <input type="range" id="set-heart" min="0" max="100" value="100"><b id="set-heart-v">100%</b></div>
+    <div class="setting-row"><label>🖱 Настройка чувствительности мыши <span>(настройка крутая)</span></label>
+      <input type="range" id="set-sens" min="20" max="300" value="100"><b id="set-sens-v">1.0×</b></div>
+    <div class="setting-row"><label>👁 Настройка поля зрения (FOV) <span>(настройка зрения)</span></label>
+      <input type="range" id="set-fov" min="60" max="110" value="78"><b id="set-fov-v">78°</b></div>
+    <div class="setting-row"><label>📳 Настройка тряски камеры <span>(настройка тряски)</span></label>
+      <input type="range" id="set-shake" min="0" max="100" value="70"><b id="set-shake-v">70%</b></div>
+    <div class="setting-row"><label>🖼 Настройка качества графики <span>(настройка крутая)</span></label>
+      <select id="set-quality"><option value="high">ВЫСОКАЯ настройка</option><option value="med" selected>СРЕДНЯЯ настройка</option><option value="low">НИЗКАЯ настройка (для слабых ПК)</option></select></div>
+    <div class="setting-row"><label>💬 Настройка субтитров <span>(настройка текста)</span></label>
+      <select id="set-subs"><option value="on" selected>ВКЛ — настройка субтитров</option><option value="off">ВЫКЛ</option></select></div>
+    <div class="setting-row locked-row"><label>😈 Настройка сложности Сёмы <span>(настройка не крутится)</span></label>
+      <b class="locked">ХАРДКОР 🔒</b></div>
+    <div class="setting-row locked-row"><label>🏁 Настройка количества попыток <span>(настройка тоже)</span></label>
+      <b class="locked">1 ПОПЫТКА 🔒</b></div>
+    <button id="btn-settings-close" class="menu-btn main-btn small">✓ Готово, настройка применена!</button>
+  </div>
+</div>
+
+<!-- ══════ КАК ИГРАТЬ ══════ -->
+<div id="howto-panel" class="modal hidden">
+  <div class="modal-box">
+    <h2>❓ КАК ИГРАТЬ</h2>
+    <p class="modal-sub">настройки управления — тоже настройки, если подумать</p>
+    <div class="howto-grid">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> движение</div>
+      <div><kbd>Shift</kbd> бег (следи за стаминой!)</div>
+      <div><kbd>E</kbd> прятаться / вылезти / выпить «Сёма Energy»</div>
+      <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> дыхание в шкафу — жми в такт сердцу!</div>
+      <div><kbd>Esc</kbd> пауза (настройки там тоже есть)</div>
+      <div>🎧 Слушай шаги. Бег слышно. Дыхание слышно. Сёма слышит ВСЁ.</div>
+    </div>
+    <p class="howto-note">Проснись на кровати. Живи тихо минуту. Когда Сёма выбьет дверь — прячься в шкафы, под кровати и в ванну, дыши в такт и не вздумай громко вздохнуть.<br>
+    Собирай энергетики «SЁMA ENERGY», выбегай в подъезд и беги с 12-го этажа вниз. НЕ ОГЛЯДЫВАЙСЯ. Ну… ГЛАВНОЕ НЕ ОГЛЯДЫВАЙСЯ.</p>
+    <button id="btn-howto-close" class="menu-btn main-btn small">✓ Понял, бежим!</button>
+  </div>
+</div>
+
+<!-- ══════ ЧЁРНАЯ КОМНАТА СО СТУЛОМ ══════ -->
+<div id="chair-screen" class="screen-layer hidden">
+  <div id="chair-ui">
+    <div id="chair-title">выбери саунд из Авейда…</div>
+    <div id="ambient-pick">
+      <button data-amb="halloween" class="amb-btn active">🎃 Countdown Before Halloween</button>
+      <button data-amb="madness" class="amb-btn">🌀 Countdown Before Madness</button>
+      <button data-amb="mayhem" class="amb-btn">💀 Countdown Before Mayhem</button>
+    </div>
+    <button id="btn-ready">Готов?</button>
+    <div id="chair-hint">стул ждёт. комната ждёт. Сёма… тоже ждёт.</div>
+  </div>
+</div>
+
+<!-- ══════ HUD ИГРЫ ══════ -->
+<div id="hud" class="hidden">
+  <div id="timer-wrap"><div id="timer">00:00.000</div><div id="timer-sub">SPEEDRUN • 1 ПОПЫТКА</div></div>
+  <div id="objective">☀ проснись… встань с кровати</div>
+  <div id="energy-hud">⚡ SЁMA ENERGY: <b id="energy-count">0</b></div>
+  <div id="stamina-wrap"><div id="stamina-bar"></div><span>СТАМИНА</span></div>
+  <div id="boost-hud" class="hidden">⚡ ЭНЕРГЕТИК АКТИВЕН! БЕГИ!</div>
+  <div id="prompt" class="hidden"></div>
+  <div id="subtitle" class="hidden"></div>
+  <div id="danger-eye" class="hidden">👁 СЁМА РЯДОМ!</div>
+  <!-- мини-игра дыхания -->
+  <div id="breath-ui" class="hidden">
+    <div id="breath-title">❤️ ДЫШИ В ТАКТ… ТИХО…</div>
+    <div id="breath-track"><div id="breath-heart">♥</div></div>
+    <div id="breath-keys"></div>
+    <div id="breath-hint">жми клавиши, когда сердечко в БЕЛОЙ полосе! ошибиться = Сёма услышит…</div>
+  </div>
+  <div id="fade-black"></div>
+  <div id="red-flash"></div>
+  <div id="finale-skip-wrap" class="hidden"><button id="btn-skip-finale">Пропустить кат-сцену ⏩</button></div>
+</div>
+
+<!-- ══════ ПАУЗА ══════ -->
+<div id="pause" class="modal hidden">
+  <div class="modal-box small-box">
+    <h2>⏸ ПАУЗА</h2>
+    <p class="modal-sub">Сёма подождёт. Наверное. (настройки звука — ниже, да)</p>
+    <div class="setting-row"><label>🎵 Настройка музыки</label><input type="range" id="pause-music" min="0" max="100" value="80"></div>
+    <button id="btn-resume" class="menu-btn main-btn small">▶ Продолжить</button>
+    <button id="btn-pause-menu" class="menu-btn small">🚪 Выйти в меню</button>
+  </div>
+</div>
+
+<!-- ══════ СМЕРТЬ / КАМЕРЫ ══════ -->
+<div id="death-screen" class="hidden">
+  <canvas id="static-canvas"></canvas>
+  <div id="death-ui">
+    <div id="death-cam">CAM 12 • ПОДЪЕЗД • <span id="death-time">СИГНАЛ ПОТЕРЯН</span></div>
+    <div id="death-text">ВАС УБИЛ СЁМА</div>
+    <div id="death-sub">запись прервана… он нашёл тебя…</div>
+    <div id="death-stats"></div>
+    <div id="death-buttons">
+      <button id="btn-retry" class="menu-btn main-btn">↻ Ещё раз (опять 1 попытка)</button>
+      <button id="btn-death-menu" class="menu-btn">🚪 В меню</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ КОНЦОВКА ══════ -->
+<div id="ending-screen" class="modal hidden">
+  <div class="modal-box">
+    <div id="ending-badge">🏅 ХОРОШАЯ КОНЦОВКА</div>
+    <h2 id="ending-text">Быть на СВО лучше,<br>чем тебя убьёт Сёма.</h2>
+    <p class="modal-sub">Гигант-Сёма разнёс дом пополам, но ты — в буханке ТЦК. Дальше — поле, конвой и… служба.</p>
+    <div id="ending-stats"></div>
+    <button id="btn-ending-retry" class="menu-btn main-btn small">↻ Играть ещё раз</button>
+    <button id="btn-ending-menu" class="menu-btn small">🚪 В меню</button>
+  </div>
+</div>
+
+<div id="loading">загрузка… Сёма уже идёт…</div>
+
+<script type="importmap">{"imports":{"three":"./js/three.module.js"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
