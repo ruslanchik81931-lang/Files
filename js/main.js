@@ -57,11 +57,12 @@ let ambientPick = 'halloween';
 let encounter = { floor:12 };
 
 let W, menuSceneRef, chairSceneRef, semaMenu, semaGame, giant, finaleSoldiers=[], chaseCars=[], canProp;
+let FACE = null; // текстуры лица Сёмы (обычная переменная: namespace модуля immutable!)
 let gameScene;
 
 async function init(){
   await faceImgReady;
-  const face = faceTextures(); faceImgReady.face = face; AUmod._face=face; AUmod._faceNormal=face.tex;
+  const face = faceTextures(); FACE = face;
   // сцена меню
   menuSceneRef = buildMenuScene(TEX);
   semaMenu = buildSema(face);
@@ -279,7 +280,7 @@ function resetRun(){
   // Сёма спит за дверью на площадке 12 этажа
   semaGame.root.visible=true;
   sema.pos.set(-14,APT_Y,-3.8); sema.yaw=0; sema.mode='dormant'; sema.active=false;
-  semaGame.faceMat.map=AUmod._faceNormal||semaGame.faceMat.map; semaGame.faceMat.needsUpdate=true;
+  if(FACE){ semaGame.faceMat.map=FACE.tex; semaGame.faceMat.needsUpdate=true; }
   sema.detect=0; sema.sawHide=null; sema.heardGasp=null; sema.lastSeen=null;
   // дверь цела
   W.breakT=-1; W.entranceOpen=false; W.entranceDoor.pivot.visible=true; W.entranceDoor.pivot.rotation.y=0; W.entranceDoor.fallen.visible=false;
@@ -634,8 +635,7 @@ function startJumpscare(){
   state='jumpscare'; jumpT=0;
   document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock();
   // красное лицо
-  const face=AUmod._face; 
-  if(face){ semaGame.faceMat.map=face.red; semaGame.faceMat.needsUpdate=true; }
+  if(FACE){ semaGame.faceMat.map=FACE.red; semaGame.faceMat.needsUpdate=true; }
   // ставим Сёму прямо перед игроком
   const fwd=new THREE.Vector3(Math.sin(player.yaw),0,Math.cos(player.yaw));
   sema.pos.copy(player.pos).addScaledVector(fwd,0.95); sema.pos.y=player.pos.y;
@@ -718,9 +718,9 @@ function toMenu(){
   AUmod.playMusicEl('menu');
   AUmod.setMusicDuck(overlay==='settings');
   // вернём лицо Сёмы нормальное
-  if(AUmod._face){ semaGame.faceMat.map=AUmod._face.tex; semaGame.faceMat.needsUpdate=true; }
+  if(FACE){ semaGame.faceMat.map=FACE.tex; semaGame.faceMat.needsUpdate=true; }
 }
-$('btn-retry').addEventListener('click',()=>{ $('death-screen').classList.add('hidden'); if(AUmod._face){semaGame.faceMat.map=AUmod._face.tex;semaGame.faceMat.needsUpdate=true;} startRun(); });
+$('btn-retry').addEventListener('click',()=>{ $('death-screen').classList.add('hidden'); if(FACE){semaGame.faceMat.map=FACE.tex;semaGame.faceMat.needsUpdate=true;} startRun(); });
 $('btn-death-menu').addEventListener('click',toMenu);
 $('btn-ending-retry').addEventListener('click',()=>{ $('ending-screen').classList.add('hidden'); startRun(); });
 $('btn-ending-menu').addEventListener('click',toMenu);
